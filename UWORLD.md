@@ -604,3 +604,82 @@
 	"msg": ""
 }
 ```
+
+
+## 获取代币余额
+
+
+**接口地址**:`/walletAddress/getTokenBalance`
+
+
+**请求方式**:`POST`
+
+
+**请求数据类型**:`application/json`
+
+
+**响应数据类型**:`*/*`
+
+
+**接口描述**:
+
+
+**请求示例**:
+
+
+```javascript
+{
+	"address": "",
+	"contractAddress": ""
+}
+```
+
+
+**请求参数**:
+
+
+**请求参数**:
+
+
+| 参数名称 | 参数说明 | in    | 是否必须 | 数据类型 | schema |
+| -------- | -------- | ----- | -------- | -------- | ------ |
+|tokenAddressDto|tokenAddressDto|body|true|代币余额查询|代币余额查询|
+|&emsp;&emsp;address|地址||true|string||
+|&emsp;&emsp;contractAddress|合约地址||true|string||
+
+
+**响应状态**:
+
+
+| 状态码 | 说明 | schema |
+| -------- | -------- | ----- | 
+|200|OK|响应信息主体«BalanceVo»|
+|201|Created||
+|401|Unauthorized||
+|403|Forbidden||
+|404|Not Found||
+
+
+**响应参数**:
+
+
+| 参数名称 | 参数说明 | 类型 | schema |
+| -------- | -------- | ----- |----- | 
+|code|返回标记：成功标记=200，失败标记=500|integer(int32)|integer(int32)|
+|data|数据|BalanceVo|BalanceVo|
+|&emsp;&emsp;balance||string||
+|&emsp;&emsp;nonce||integer(int32)||
+|msg|返回信息|string||
+
+
+**响应示例**:
+```javascript
+{
+	"code": 0,
+	"data": {
+		"balance": "",
+		"nonce": 0
+	},
+	"msg": ""
+}
+```
